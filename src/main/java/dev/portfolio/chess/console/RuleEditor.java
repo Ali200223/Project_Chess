@@ -1,8 +1,6 @@
 package dev.portfolio.chess.console;
 
 import dev.portfolio.chess.config.GameConfig;
-import dev.portfolio.chess.engine.piece.Queen;
-import dev.portfolio.chess.game.Game;
 
 import java.util.Scanner;
 

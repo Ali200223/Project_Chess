@@ -19,7 +19,9 @@ public class ComputerAI extends Player {
 
     private Map<String, Double> weights = new HashMap<>();
     private List<String> moveHistory = new ArrayList<>();
-    private String weightsFile;
+    private final String weightsFile;
+    // Keep an unreadable or malformed runtime file intact for recovery.
+    private final boolean saveWeightsAfterGame;
     private double learningRate = 0.5;
     private Random rnd;
 
@@ -45,7 +47,7 @@ public class ComputerAI extends Player {
             this.learningRate = 0.7;
         }
 
-        loadWeights();
+        saveWeightsAfterGame = loadWeights();
     }
 
     @Override
@@ -53,8 +55,8 @@ public class ComputerAI extends Player {
 
         if (legalMoves.isEmpty()) throw new IllegalMoveException("No legal moves for AI");
 
-        double epsilon; // chance to play random moves
-        double noiseSigma; // Gaussian noice sigma
+        double epsilon;
+        double noiseSigma;
 
         if(difficulty == GameConfig.AIDifficulty.EASY) {
             epsilon = 0.25;
@@ -88,7 +90,6 @@ public class ComputerAI extends Player {
 
                 if(difficulty == GameConfig.AIDifficulty.HARD) {
 
-                    // Opponent Moves
                     List<Move> oppMoves  = copy.generateLegalMoves(!isWhite());
 
                     if(oppMoves.isEmpty()) {
@@ -105,15 +106,13 @@ public class ComputerAI extends Player {
                                     worstForUs = val;
                                 }
                             }
-                            catch (IllegalMoveException ex) {
-                                //
+                            catch (IllegalMoveException ignored) {
                             }
                         }
                         positionScore = (worstForUs == Double.POSITIVE_INFINITY) ? evaluateBoard(copy) : worstForUs;
                     }
                 }
                 else {
-                    // EASY and NORMAL -> Immediate evaluation
                     positionScore = evaluateBoard(copy);
                 }
 
@@ -126,8 +125,7 @@ public class ComputerAI extends Player {
                     bestMove = m;
                 }
             }
-            catch (IllegalMoveException ex) {
-                //
+            catch (IllegalMoveException ignored) {
             }
         }
 
@@ -197,29 +195,31 @@ public class ComputerAI extends Player {
         }
 
         moveHistory.clear();
-        saveWeights();
+        if (saveWeightsAfterGame) saveWeights();
     }
 
-    private  void loadWeights() {
+    private boolean loadWeights() {
+        File file = new File(weightsFile);
+        if (!file.exists()) return true;
 
-        File f = new File(weightsFile);
-
-        if (!f.exists()) return;
-
-        try (FileReader fr = new FileReader(f)) {
-
-            Properties p = new Properties();
-            p.load(fr);
-
-            for (String k : p.stringPropertyNames()) {
-
-                try { weights.put(k, Double.parseDouble(p.getProperty(k))); } catch (NumberFormatException ex) {}
-            }
-            System.out.println("AI: loaded weights=" + weights.size());
-
-        } catch (IOException e) {
-            System.out.println("AI: couldn't load weights: " + e.getMessage());
+        Properties stored = new Properties();
+        try (FileReader reader = new FileReader(file)) {
+            stored.load(reader);
+        } catch (IOException | IllegalArgumentException ex) {
+            System.out.println("AI: using zero move weights for this game: " + ex.getMessage());
+            return false;
         }
+
+        for (String key : stored.stringPropertyNames()) {
+            try {
+                double weight = Double.parseDouble(stored.getProperty(key));
+                if (Double.isFinite(weight)) weights.put(key, weight);
+            } catch (NumberFormatException ignored) {
+                // A bad value can be skipped while preserving the other stored weights.
+            }
+        }
+        System.out.println("AI: loaded weights=" + weights.size());
+        return true;
     }
 
     private void saveWeights() {

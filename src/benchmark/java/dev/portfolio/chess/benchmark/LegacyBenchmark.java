@@ -11,7 +11,6 @@ import java.lang.reflect.Field;
 import java.nio.file.Path;
 import java.util.Random;
 
-// Compile with either the unchanged P0 sources or the current P1-compatible legacy opponent.
 final class LegacyBenchmark {
     private static Move sample(Path weights) throws Exception {
         ChessBoard board = new ChessBoard();

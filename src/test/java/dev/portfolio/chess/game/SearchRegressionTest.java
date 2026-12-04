@@ -15,7 +15,6 @@ import dev.portfolio.chess.engine.ChessBoard;
 import dev.portfolio.chess.engine.GameOutcome;
 import dev.portfolio.chess.engine.Move;
 import dev.portfolio.chess.engine.piece.Pawn;
-import dev.portfolio.chess.engine.piece.Queen;
 import dev.portfolio.chess.fixtures.BenchmarkPositions;
 import dev.portfolio.chess.player.AdvancedPlayer;
 

@@ -2,10 +2,13 @@
 /build/
 *.class
 *.log
+*.tmp
+*.swp
 
 /.chess-runtime/
 /benchmark-output/
 /baseline/
+/private-backups/
 
 .DS_Store
 .idea/

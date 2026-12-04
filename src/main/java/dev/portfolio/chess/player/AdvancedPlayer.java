@@ -42,7 +42,7 @@ public final class AdvancedPlayer extends Player {
     @Override
     public Move selectMove(ChessBoard board, List<Move> legalMoves) throws IllegalMoveException {
         SearchResult result = choose(board, Long.MAX_VALUE);
-        // The richer game loop uses choose() to dispatch a claim as an action.
+        // Only choose() can return a draw claim.
         return result.drawClaim() ? legalMoves.getFirst() : result.move();
     }
 

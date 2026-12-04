@@ -12,7 +12,6 @@ import dev.portfolio.chess.engine.IllegalMoveException;
 import dev.portfolio.chess.engine.Move;
 import dev.portfolio.chess.engine.Piece;
 import dev.portfolio.chess.engine.piece.King;
-import dev.portfolio.chess.engine.piece.Knight;
 import dev.portfolio.chess.engine.piece.Pawn;
 import dev.portfolio.chess.engine.piece.Queen;
 import dev.portfolio.chess.engine.piece.Rook;

@@ -86,7 +86,6 @@ public class Game {
         play();
     }
 
-    // Same turn loop for interactive sessions and targeted position fixtures.
     void play(ChessBoard position, PlayerInterface white, PlayerInterface black, BlitzClock timer) {
         board = position;
         whitePlayer = white;

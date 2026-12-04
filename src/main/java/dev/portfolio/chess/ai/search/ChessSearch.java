@@ -117,7 +117,7 @@ public final class ChessSearch {
                 ChessBoard child = board.afterSearchMove(move);
                 int score;
                 if (quiescing && qRemaining == 0) {
-                    // In check at the hard frontier: examine every legal evasion rather than stand pat.
+                    // A checked king must evade even at the quiescence limit.
                     score = -frontier(child, ply + 1);
                 } else {
                     score = -negamax(child, quiescing ? 0 : depth - 1, ply + 1,
