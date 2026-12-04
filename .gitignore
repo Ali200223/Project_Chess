@@ -1,4 +1,16 @@
-*.class
+/target/
 /build/
+*.class
+*.log
+
 /.chess-runtime/
+/benchmark-output/
+/baseline/
+
 .DS_Store
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/

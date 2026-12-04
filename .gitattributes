@@ -1,0 +1,3 @@
+mvnw text eol=lf
+mvnw.cmd text eol=crlf
+src/main/resources/ai_weights.properties -text

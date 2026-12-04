@@ -21,7 +21,7 @@ The separately compiled P0 and P1-compatible legacy Hard engines both played `g8
 
 ## Tactical fixtures and gameplay profiles
 
-The five fixtures comprise mate in one, mate in two, a poisoned capture, a forced defensive evasion, and promotion. The mate-in-two fixture was searched at depth 3 and the others at depth 1. Material-only and positional search without quiescence each solved **4/5**. Two-ply quiescence solved **5/5** by choosing `d8h4` and avoiding the pawn recapture after `d8d5`. The tactical positions are local synthetic fixtures. Kiwipete and the rook and pawn endgame are positions 2 and 3 from the published perft dataset. [Exact fixture positions](BenchmarkPositions.java), [Perft dataset](https://chessprogramming.org/Perft_Results)
+The five fixtures comprise mate in one, mate in two, a poisoned capture, a forced defensive evasion, and promotion. The mate-in-two fixture was searched at depth 3 and the others at depth 1. Material-only and positional search without quiescence each solved **4/5**. Two-ply quiescence solved **5/5** by choosing `d8h4` and avoiding the pawn recapture after `d8d5`. The tactical positions are local synthetic fixtures. Kiwipete and the rook and pawn endgame are positions 2 and 3 from the published perft dataset. [Exact fixture positions](../src/test/java/dev/portfolio/chess/fixtures/BenchmarkPositions.java), [Perft dataset](https://chessprogramming.org/Perft_Results)
 
 With seed 42, Easy reached depth 2 in 0.78 ms from the initial position and 6.63 ms from Kiwipete. Normal reached depth 4 in 24.74 ms and 260.29 ms. Hard reached depths 5 and 4 by its 1,500 ms deadline. Those are achieved depths for two sampled positions, with machine load and position complexity affecting results.
 
@@ -47,3 +47,15 @@ In a controlled test, 20 scripted Black wins credited `g8h6` after `e2e4`. The h
 | Advanced bounded adaptation | `g8h6` | `b8c6` | 25 in training position, zero in held-out position |
 
 The experiment demonstrates persistence, scope and influence, and isolates one way an outcome-only reward can favour a move without evaluating its contribution. Scripted rewards and a single held-out position supply no evidence of improved playing strength.
+
+## P3 package migration verification
+
+On 2026-12-04, a fresh run from the checksummed P2 checkpoint and a P3 run on Java 21 ARM64 matched the recorded P2 results across all 24 fixed-depth rows. Depth, selected move, root score, visits, evaluations, and cutoffs matched in every row. The full P3 suite also reproduced tactical totals of 4/5, 4/5, and 5/5, both paired-game outcomes, and the original and bounded adaptation observations.
+
+| Kiwipete, depth 3 | Fresh P2 median | P3 median |
+|---|---:|---:|
+| Unpruned material | 616.215 ms | 536.803 ms |
+| Unordered alpha-beta | 138.198 ms | 134.095 ms |
+| Ordered alpha-beta | 14.253 ms | 14.349 ms |
+
+These are single-session timings. The equal node counts and scores verify behavioural parity. Additional controlled measurements would be needed to attribute timing differences to the packaging changes.

@@ -1,7 +1,0 @@
-record GameOutcome(Reason reason, Boolean whiteWinner) {
-    enum Reason {
-        CHECKMATE, STALEMATE, DEAD_POSITION, FIVEFOLD, SEVENTY_FIVE_MOVES,
-        THREEFOLD_CLAIM, FIFTY_MOVE_CLAIM, AGREEMENT, QUEEN_CAPTURE, TIMEOUT,
-        TIMEOUT_DRAW, RESIGNATION, ABANDONED
-    }
-}

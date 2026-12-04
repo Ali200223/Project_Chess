@@ -1,0 +1,43 @@
+name: Java build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verify on Linux or macOS
+        if: runner.os != 'Windows'
+        run: ./mvnw --batch-mode --no-transfer-progress clean verify
+      - name: Verify on Windows
+        if: runner.os == 'Windows'
+        run: .\mvnw.cmd --batch-mode --no-transfer-progress clean verify
+      - name: Upload reports and JAR
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: chess-${{ matrix.os }}
+          path: |
+            target/*.jar
+            target/surefire-reports/
+            target/failsafe-reports/
+            target/site/jacoco/
