@@ -1,0 +1,4 @@
+*.class
+/build/
+/.chess-runtime/
+.DS_Store
