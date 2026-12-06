@@ -1,4 +1,4 @@
-package dev.portfolio.chess.ai.eval;
+package dev.portfolio.chess.ai;
 
 import dev.portfolio.chess.engine.ChessBoard;
 import dev.portfolio.chess.engine.Piece;

@@ -4,11 +4,11 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import dev.portfolio.chess.ai.adapt.AdaptiveWeights;
-import dev.portfolio.chess.ai.eval.PositionEvaluator;
-import dev.portfolio.chess.ai.search.ChessSearch;
-import dev.portfolio.chess.ai.search.SearchConfig;
-import dev.portfolio.chess.ai.search.SearchResult;
+import dev.portfolio.chess.ai.AdaptiveWeights;
+import dev.portfolio.chess.ai.PositionEvaluator;
+import dev.portfolio.chess.ai.ChessSearch;
+import dev.portfolio.chess.ai.SearchConfig;
+import dev.portfolio.chess.ai.SearchResult;
 import dev.portfolio.chess.config.GameConfig;
 import dev.portfolio.chess.console.HumanPlayer;
 import dev.portfolio.chess.engine.ChessBoard;

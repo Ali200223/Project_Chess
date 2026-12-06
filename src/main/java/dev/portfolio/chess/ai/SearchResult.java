@@ -1,4 +1,4 @@
-package dev.portfolio.chess.ai.search;
+package dev.portfolio.chess.ai;
 
 import dev.portfolio.chess.engine.Move;
 

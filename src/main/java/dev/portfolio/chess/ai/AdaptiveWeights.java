@@ -1,4 +1,4 @@
-package dev.portfolio.chess.ai.adapt;
+package dev.portfolio.chess.ai;
 
 import dev.portfolio.chess.engine.Move;
 

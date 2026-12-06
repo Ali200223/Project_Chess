@@ -1,6 +1,5 @@
-package dev.portfolio.chess.ai.search;
+package dev.portfolio.chess.ai;
 
-import dev.portfolio.chess.ai.eval.PositionEvaluator;
 import dev.portfolio.chess.engine.ChessBoard;
 import dev.portfolio.chess.engine.Move;
 import dev.portfolio.chess.engine.Piece;

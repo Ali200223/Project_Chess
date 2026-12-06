@@ -1,14 +1,17 @@
 # Java Chess
 
-I used an existing Java terminal chess game as a starting point to explore how a computer chooses a move. The original opponent looked ahead one or two plies (individual turns) and scored positions mainly by material. I wanted to see how much difference it makes to look deeper, try promising moves first, or score a position differently.
+I originally developed this terminal-based chess game in Java to explore object-oriented programming and game logic. I later revisited the project out of curiosity about how computers make decisions in chess.
 
+The original computer opponent used material-based evaluation and limited lookahead. I wanted to explore how deeper search, alpha-beta pruning, move ordering and different position evaluation techniques could influence its decisions and computational performance.
 ## What I explored
+
+Search, evaluation, and adaptive weights live together in the `dev.portfolio.chess.ai` package.
 
 The engine asks each piece for possible moves, then checks whether each move leaves its own king safe. I used perft, which counts legal move sequences to a fixed depth, to check that logic against reference positions.
 
 The advanced opponent uses Negamax to look ahead through alternating turns. Alpha-beta pruning skips lines that cannot affect the choice, and move ordering helps find those cutoffs earlier. Iterative deepening keeps the best move from the last completed depth. Quiescence looks a little further when a capture or check could make the position misleading at the usual search limit.
 
-On the Kiwipete test position at depth 3, unpruned search visited **99,950** nodes. Alpha-beta with move ordering visited **2,475** and returned the same score. That shows how much search work pruning and ordering saved on one position. The playing-strength and adaptive-weighting experiments are exploratory. [Benchmark results](benchmarks/RESULTS.md)
+On the Kiwipete test position at depth 3, unpruned search visited 99,950 nodes. Alpha-beta with move ordering visited 2,475 and returned the same score. That shows how much search work pruning and ordering saved on one position. The playing-strength and adaptive-weighting experiments are exploratory. [Benchmark results](benchmarks/RESULTS.md)
 
 ## Build and play
 

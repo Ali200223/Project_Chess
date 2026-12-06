@@ -1,10 +1,10 @@
 package dev.portfolio.chess.benchmark;
 
-import dev.portfolio.chess.ai.adapt.AdaptiveWeights;
-import dev.portfolio.chess.ai.eval.PositionEvaluator;
-import dev.portfolio.chess.ai.search.ChessSearch;
-import dev.portfolio.chess.ai.search.SearchConfig;
-import dev.portfolio.chess.ai.search.SearchResult;
+import dev.portfolio.chess.ai.AdaptiveWeights;
+import dev.portfolio.chess.ai.PositionEvaluator;
+import dev.portfolio.chess.ai.ChessSearch;
+import dev.portfolio.chess.ai.SearchConfig;
+import dev.portfolio.chess.ai.SearchResult;
 import dev.portfolio.chess.config.GameConfig;
 import dev.portfolio.chess.engine.ChessBoard;
 import dev.portfolio.chess.engine.GameOutcome;

@@ -1,4 +1,4 @@
-package dev.portfolio.chess.ai.search;
+package dev.portfolio.chess.ai;
 
 import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
