@@ -51,10 +51,12 @@ final class PackagedCliIT {
     static Stream<Scenario> scenarios() {
         List<Scenario> cases = new ArrayList<>(List.of(
             usual("mate", CLASSIC + "junk\ne2e5\nf2f3\ne7e5\ng2g4\nd8h4\n", "Mode: Human vs Human",
-                "8  r  n  b  q  k  b  n  r", "1  R  N  B  Q  K  B  N  R", "Illegal move:.*Illegal move:",
+                "(?m)^8 {3}♜ {5}♞ {5}♝ {5}♛ {5}♚ {5}♝ {5}♞ {5}♜ {3}$",
+                "(?m)^7 {3}♟\uFE0E(?: {5}♟\uFE0E){7} {3}$", "(?m)^2 {3}♙(?: {5}♙){7} {3}$",
+                "(?m)^1 {3}♖ {5}♘ {5}♗ {5}♕ {5}♔ {5}♗ {5}♘ {5}♖ {3}$", "Illegal move:.*Illegal move:",
                 "White is in check", "Black wins by checkmate"),
             usual("pawn-capture", CLASSIC + "e2e4\nd7d5\ne4d5\n", "White score: 1 \\| Black score: 0", "Game abandoned"),
-            usual("castle-on", CLASSIC + CASTLE, "Castling: ON", "1  R  N  B  Q     R  K"),
+            usual("castle-on", CLASSIC + CASTLE, "Castling: ON", "(?m)^1 {3}♖ {5}♘ {5}♗ {5}♕ {11}♖ {5}♔ {9}$"),
             usual("castle-off", "2\nN\n\n\n" + CASTLE, "Castling: OFF", "Illegal move: Move not legal"),
             usual("queen-variant", "2\n\nY\n\ne2e4\ne7e5\nd1h5\nd8h4\nh5h4\n", "Capture-Queen-Wins: ON",
                 "White score: 9", "White wins by capturing the queen!"),
