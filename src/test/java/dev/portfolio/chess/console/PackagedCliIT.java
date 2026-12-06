@@ -102,7 +102,8 @@ final class PackagedCliIT {
         byte[] packagedSeed = bundledSeed(jar);
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         List<String> command = new ArrayList<>(List.of(Path.of(System.getProperty("java.home"), "bin", executable).toString(),
-            "-Xmx192m", "-Duser.language=en", "-Duser.country=US", "-Dchess.seed=42"));
+            "-Xmx192m", "-Duser.language=en", "-Duser.country=US", "-Dchess.seed=42",
+            "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8"));
         // Include code exercised by the packaged child process in the same local coverage report.
         java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments().stream()
             .filter(argument -> argument.startsWith("-javaagent:") && argument.contains("org.jacoco"))
